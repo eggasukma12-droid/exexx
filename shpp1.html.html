@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carousel Viral - Klik ke Shopee</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    .post-container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .header {
+      padding: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      border-bottom: 1px solid #ddd;
+    }
+    .carousel {
+      position: relative;
+      overflow: hidden;
+    }
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+    .slide {
+      min-width: 100%;
+      box-sizing: border-box;
+    }
+    .slide a {
+      display: block;
+      text-decoration: none;
+    }
+    .slide img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.3s;
+    }
+    .slide:hover img {
+      transform: scale(1.05);
+    }
+    .overlay {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .controls {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .btn {
+      background: rgba(0,0,0,0.4);
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 24px;
+      pointer-events: auto;
+    }
+    .footer {
+      padding: 12px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="post-container">
+    <div class="header">
+      Perang antar iran,israel dan AS masih berlanjut ...selengkapnya
+    </div>
+
+    <div class="carousel">
+      <div class="slides" id="slides">
+        <div class="slide">
+          <a href="https://s.shopee.co.id/2qPMsHUU4t" target="_blank">
+            <img src="https://i.imgur.com/B3yxVpw.png" alt="Gambar 1">
+            <div class="overlay">+9</div>
+          </a>
+        </div>
+        <div class="slide">
+          <a href="https://s.shopee.co.id/2qPMsHUU4t" target="_blank">
+            <img src="https://i.imgur.com/CfwYaP3.png" alt="Gambar 2">
+          </a>
+        </div>
+        <div class="slide">
+          <a href="https://s.shopee.co.id/2qPMsHUU4t" target="_blank">
+            <img src="https://i.imgur.com/hUFbMNu.png" alt="Gambar 3">
+          </a>
+        </div>
+        <div class="slide">
+          <a href="https://s.shopee.co.id/2qPMsHUU4t" target="_blank">
+            <img src="https://i.imgur.com/dOKTznM.png" alt="Gambar 4">
+          </a>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn" onclick="prevSlide()">‹</button>
+        <button class="btn" onclick="nextSlide()">›</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      Geser atau klik untuk lihat selengkapnya!!!
+    </div>
+  </div>
+
+  <script>
+    let current = 0;
+    const slides = document.getElementById('slides');
+    const totalSlides = slides.children.length;
+
+    function showSlide(index) {
+      if (index >= totalSlides) index = 0;
+      if (index < 0) index = totalSlides - 1;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+      current = index;
+    }
+
+    function nextSlide() { showSlide(current + 1); }
+    function prevSlide() { showSlide(current - 1); }
+
+    // Optional: geser otomatis setiap 5 detik
+    // setInterval(nextSlide, 5000);
+  </script>
+
+</body>
+</html>
